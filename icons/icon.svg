@@ -1,32 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- Background -->
-  <rect width="128" height="128" fill="#4285F4"/>
-  
-  <!-- Dictionary/Book shape -->
-  <g transform="translate(35, 30)">
-    <!-- Book spine -->
-    <rect x="0" y="0" width="4" height="68" fill="#1F2937" opacity="0.8"/>
-    
-    <!-- Book pages -->
-    <rect x="4" y="0" width="54" height="68" fill="#FFFFFF"/>
-    <rect x="4" y="2" width="54" height="2" fill="#2563EB"/>
-    
-    <!-- Lines representing text -->
-    <line x1="8" y1="12" x2="52" y2="12" stroke="#6B7280" stroke-width="1.5"/>
-    <line x1="8" y1="18" x2="52" y2="18" stroke="#D1D5DB" stroke-width="1"/>
-    <line x1="8" y1="23" x2="52" y2="23" stroke="#D1D5DB" stroke-width="1"/>
-    <line x1="8" y1="28" x2="52" y2="28" stroke="#D1D5DB" stroke-width="1"/>
-    
-    <line x1="8" y1="36" x2="52" y2="36" stroke="#6B7280" stroke-width="1.5"/>
-    <line x1="8" y1="42" x2="52" y2="42" stroke="#D1D5DB" stroke-width="1"/>
-    <line x1="8" y1="47" x2="52" y2="47" stroke="#D1D5DB" stroke-width="1"/>
-    <line x1="8" y1="52" x2="52" y2="52" stroke="#D1D5DB" stroke-width="1"/>
-    
-    <!-- Decorative element (magnifying glass indicator) -->
-    <circle cx="32" cy="62" r="3" fill="#2563EB" opacity="0.6"/>
-  </g>
-  
-  <!-- Magnifying glass overlay -->
-  <circle cx="95" cy="95" r="12" fill="none" stroke="#FFFFFF" stroke-width="3"/>
-  <line x1="103" y1="103" x2="110" y2="110" stroke="#FFFFFF" stroke-width="3"/>
+  <rect width="128" height="128" fill="#ffffff"/>
+
+  <defs>
+    <linearGradient id="iconBlue" x1="24" y1="20" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1e56e5"/>
+      <stop offset="1" stop-color="#3574ff"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M32 30 C29 39 28 47 28 56 C28 66 30 74 35 83 C39 90 45 95 52 98 L63 98 C56 90 52 80 51 69 C50 55 53 42 60 30 Z" fill="url(#iconBlue)"/>
+  <path d="M49 28 C45 38 43 47 43 58 C43 69 46 79 51 88 C55 95 60 100 67 103 L78 103 C71 94 67 84 66 72 C65 59 68 44 75 28 Z" fill="url(#iconBlue)"/>
+  <path d="M67 28 C63 38 61 47 61 58 C61 69 64 79 69 88 C73 95 78 100 85 103 L96 103 C89 94 85 84 84 72 C83 59 86 44 93 28 Z" fill="url(#iconBlue)"/>
 </svg>
