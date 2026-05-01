@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Background -->
+  <rect width="128" height="128" fill="#4285F4"/>
+  
+  <!-- Dictionary/Book shape -->
+  <g transform="translate(35, 30)">
+    <!-- Book spine -->
+    <rect x="0" y="0" width="4" height="68" fill="#1F2937" opacity="0.8"/>
+    
+    <!-- Book pages -->
+    <rect x="4" y="0" width="54" height="68" fill="#FFFFFF"/>
+    <rect x="4" y="2" width="54" height="2" fill="#2563EB"/>
+    
+    <!-- Lines representing text -->
+    <line x1="8" y1="12" x2="52" y2="12" stroke="#6B7280" stroke-width="1.5"/>
+    <line x1="8" y1="18" x2="52" y2="18" stroke="#D1D5DB" stroke-width="1"/>
+    <line x1="8" y1="23" x2="52" y2="23" stroke="#D1D5DB" stroke-width="1"/>
+    <line x1="8" y1="28" x2="52" y2="28" stroke="#D1D5DB" stroke-width="1"/>
+    
+    <line x1="8" y1="36" x2="52" y2="36" stroke="#6B7280" stroke-width="1.5"/>
+    <line x1="8" y1="42" x2="52" y2="42" stroke="#D1D5DB" stroke-width="1"/>
+    <line x1="8" y1="47" x2="52" y2="47" stroke="#D1D5DB" stroke-width="1"/>
+    <line x1="8" y1="52" x2="52" y2="52" stroke="#D1D5DB" stroke-width="1"/>
+    
+    <!-- Decorative element (magnifying glass indicator) -->
+    <circle cx="32" cy="62" r="3" fill="#2563EB" opacity="0.6"/>
+  </g>
+  
+  <!-- Magnifying glass overlay -->
+  <circle cx="95" cy="95" r="12" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="103" y1="103" x2="110" y2="110" stroke="#FFFFFF" stroke-width="3"/>
+</svg>

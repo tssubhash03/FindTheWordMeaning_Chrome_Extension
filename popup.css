@@ -1,0 +1,333 @@
+/* Word Meaning Popup Styling - Google Dictionary Style */
+
+#word-meaning-popup {
+  position: fixed;
+  background: white;
+  border: 1px solid #dadce0;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), 0 8px 16px rgba(0, 0, 0, 0.1);
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+  width: auto;
+  max-width: 95vw;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  margin: 0;
+  animation: popupSlide 0.2s ease-out;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+#word-meaning-popup * {
+  box-sizing: border-box;
+}
+
+#word-meaning-popup.hidden {
+  display: none !important;
+}
+
+@keyframes popupSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #dadce0;
+  border-top: 2px solid #4285f4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 8px;
+}
+
+/* Popup Header */
+.popup-header {
+  padding: 16px;
+  border-bottom: 1px solid #e8e8e8;
+  background-color: #f9f9f9;
+  border-radius: 8px 8px 0 0;
+  flex-shrink: 0;
+}
+
+.popup-word-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.popup-word-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.popup-word {
+  font-size: 22px;
+  font-weight: 500;
+  color: #202124;
+  letter-spacing: -0.5px;
+  word-break: break-word;
+}
+
+.popup-phonetic {
+  font-size: 13px;
+  color: #70757a;
+  font-style: italic;
+}
+
+.popup-close-btn {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #70757a;
+  cursor: pointer;
+  padding: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, background-color 0.2s;
+  flex-shrink: 0;
+  border-radius: 4px;
+  line-height: 1;
+  margin: -4px -4px 0 0;
+}
+
+.popup-close-btn:hover {
+  color: #202124;
+  background-color: #f1f3f4;
+}
+
+.popup-close-btn:active {
+  background-color: #e8e8e8;
+}
+
+.popup-pronunciation {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  background: #4285f4;
+  border: none;
+  color: white;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  position: relative;
+  padding: 0;
+  font-size: 0;
+}
+
+.popup-pronunciation:hover {
+  background: #3367d6;
+  transform: scale(1.05);
+  box-shadow: 0 2px 6px rgba(66, 133, 244, 0.3);
+}
+
+.popup-pronunciation:active {
+  transform: scale(0.95);
+}
+
+.popup-pronunciation audio {
+  display: none;
+}
+
+.popup-pronunciation .play-icon {
+  transition: transform 0.15s ease;
+}
+
+.popup-pronunciation.is-playing .play-icon {
+  animation: playPulse 0.6s ease-in-out infinite;
+}
+
+@keyframes playPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes pulsePronunciation {
+  0%, 100% {
+    transform: scale(1) rotate(45deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+/* Popup Content */
+.popup-content {
+  padding: 16px;
+  overflow: visible;
+  flex: none;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: #70757a;
+  font-size: 14px;
+}
+
+.popup-error {
+  display: block;
+  flex-shrink: 0;
+}
+
+.error-message {
+  color: #d33b27;
+  padding: 12px;
+  background-color: #fce5e3;
+  border-radius: 4px;
+  font-size: 14px;
+  border-left: 3px solid #d33b27;
+}
+
+/* Meanings */
+.popup-meanings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: none;
+  min-height: auto;
+}
+
+.meaning-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.part-of-speech {
+  font-size: 13px;
+  color: #70757a;
+  font-style: italic;
+  font-weight: 600;
+  text-transform: lowercase;
+}
+
+.definition {
+  font-size: 14px;
+  color: #202124;
+  line-height: 1.6;
+  margin-top: 4px;
+}
+
+.example {
+  font-size: 13px;
+  color: #5f6368;
+  padding: 8px 0 8px 12px;
+  border-left: 3px solid #e8e8e8;
+  margin-top: 8px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.synonyms {
+  font-size: 13px;
+  color: #4d5156;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.synonyms strong {
+  color: #202124;
+  font-weight: 600;
+}
+
+.more-meanings {
+  font-size: 12px;
+  color: #4285f4;
+  text-align: center;
+  padding-top: 8px;
+  margin-top: 8px;
+  border-top: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.more-meanings:hover {
+  color: #1967d2;
+  text-decoration: underline;
+}
+
+/* Scrollbar styling */
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  #word-meaning-popup {
+    max-width: calc(100vw - 20px);
+    max-height: none;
+    border-radius: 12px;
+  }
+  
+  .popup-header {
+    padding: 12px;
+  }
+  
+  .popup-word {
+    font-size: 18px;
+  }
+  
+  .popup-content {
+    padding: 12px;
+  }
+  
+  .definition {
+    font-size: 13px;
+  }
+  
+  .example {
+    font-size: 12px;
+  }
+}
+
+/* Prevent selection and ensure interaction */
+#word-meaning-popup {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.popup-close-btn {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.popup-pronunciation {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
