@@ -150,17 +150,10 @@ function showPopup(x, y, word) {
   if (!popupElement) return;
   popupAnchorX = x;
   popupAnchorY = y;
-  
-  // Show loading state
-  popupElement.querySelector(".popup-loading").style.display = "block";
+  // Prepare containers but do not show popup until content arrives
+  popupElement.querySelector(".popup-loading").style.display = "none";
   popupElement.querySelector(".popup-meanings").innerHTML = "";
   popupElement.querySelector(".popup-error").innerHTML = "";
-  
-  // Position popup within the viewport with a small margin.
-  popupElement.style.left = "-9999px";
-  popupElement.style.top = "-9999px";
-  popupElement.classList.remove("hidden");
-  positionPopupWithinViewport(x, y);
   
   // Update word display
   popupElement.querySelector(".popup-word").textContent = word;
@@ -297,6 +290,10 @@ function positionPopupWithinViewport(x, y) {
 // Display meaning in popup
 function displayMeaning(meaningData) {
   const popup = popupElement;
+  // Unhide popup now that we have content
+  popup.classList.remove("hidden");
+  popup.style.left = "-9999px";
+  popup.style.top = "-9999px";
   popup.querySelector(".popup-loading").style.display = "none";
   popup.querySelector(".popup-error").style.display = "none";
   
@@ -362,10 +359,15 @@ function playPronunciation() {
 // Display error message
 function displayError(error) {
   const popup = popupElement;
+  // Unhide popup to show the error
+  popup.classList.remove("hidden");
+  popup.style.left = "-9999px";
+  popup.style.top = "-9999px";
   popup.querySelector(".popup-loading").style.display = "none";
   popup.querySelector(".popup-meanings").style.display = "none";
   popup.querySelector(".popup-error").style.display = "block";
   popup.querySelector(".popup-error").innerHTML = `<div class="error-message">${error}</div>`;
+  positionPopupWithinViewport(popupAnchorX, popupAnchorY);
 }
 
 // Hide popup

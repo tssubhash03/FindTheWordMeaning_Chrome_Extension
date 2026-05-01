@@ -87,7 +87,13 @@
   font-weight: 500;
   color: #202124;
   letter-spacing: -0.5px;
-  word-break: break-word;
+  /* Keep the header word to a single line with ellipsis */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 .popup-phonetic {
